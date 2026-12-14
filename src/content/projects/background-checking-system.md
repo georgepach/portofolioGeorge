@@ -1,6 +1,6 @@
 ---
 title: Background Checking System
-draft: true
+draft: false
 group: internship
 org: PT Siaga Abdi Utama
 category: Automation Pipeline
@@ -43,7 +43,3 @@ Three parts that have to run together:
 The analysis **model** itself had to be kept from overloading, and its output is fed back into the worker so each result can be processed further.
 
 <!-- TODO: confirm what the "model" is (AI/LLM analysing posts?). -->
-
-## Outcome
-
-<!-- TODO: before vs after — e.g. manual steps removed, failure rate, processing time. -->

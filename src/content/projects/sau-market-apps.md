@@ -1,6 +1,6 @@
 ---
 title: SAU Market Apps
-draft: true
+draft: false
 group: internship
 org: PT Siaga Abdi Utama
 category: Internal App Marketplace
@@ -37,7 +37,3 @@ Sole developer — requirements, database and API design, frontend, backend and 
 
 - **Clean layout for any content.** Admins enter their own text and images, so every input is validated to keep cards and components looking consistent no matter what is submitted.
 - **Two inputs, one flow.** Product data came from two separate forms; I merged them into a single flow and kept the state in `sessionStorage`, so nothing is lost between steps.
-
-## Outcome
-
-<!-- TODO: e.g. number of apps listed, users, or what it replaced. -->

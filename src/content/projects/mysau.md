@@ -26,7 +26,3 @@ Full-Stack Developer Intern — fixes and improvements.
 - Fixed the **homepage** and **form menu** views.
 - Fixed **API response handling**, especially on the **to-do list**.
 - Added **string length limits**.
-
-## Technical highlights
-
-<!-- TODO: tech stack; what was wrong with the API response handling. -->

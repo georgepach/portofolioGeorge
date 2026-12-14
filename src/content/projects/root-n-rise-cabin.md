@@ -1,6 +1,6 @@
 ---
 title: Root N Rise Cabin
-draft: true
+draft: false
 group: freelance
 category: Company Profile Website
 summary: A company profile website for a villa in Bali, built directly with the client from requirements to launch.

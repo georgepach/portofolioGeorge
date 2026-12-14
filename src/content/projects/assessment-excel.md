@@ -1,6 +1,6 @@
 ---
 title: Assessment Excel
-draft: true
+draft: false
 group: internship
 org: PT Siaga Abdi Utama
 category: Assessment Platform

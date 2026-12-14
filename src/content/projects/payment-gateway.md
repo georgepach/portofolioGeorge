@@ -1,6 +1,6 @@
 ---
 title: SAU Payment Gateway
-draft: true
+draft: false
 group: internship
 org: PT Siaga Abdi Utama
 category: Payments & Monitoring
@@ -32,7 +32,3 @@ Full-Stack Developer Intern — UI redesign and access control.
 ## Technical highlights
 
 - **Closing a role bypass.** Users could change their role by editing values in the browser's dev tools. I implemented RBAC so roles are enforced on the server, not trusted from the client.
-
-## Outcome
-
-<!-- TODO -->

@@ -1,6 +1,6 @@
 ---
 title: CheckQ
-draft: true
+draft: false
 group: freelance
 category: Inspection System
 summary: A QR-based fire extinguisher (APAR) inspection system I led as Tech Lead and built in Next.js, from database design to deployment.
@@ -34,7 +34,3 @@ CheckQ is a **fire extinguisher (APAR) inspection system**: it manages every ext
 ## Technical highlights
 
 - **QR codes tied to the asset database.** I designed how QR codes connect to the company's data: the system generates a QR for each extinguisher from its unique ID, so scanning a unit instantly pulls up — and updates — that unit's inspection status.
-
-## Outcome
-
-<!-- TODO: in use by whom, how many units inspected, etc. -->

@@ -1,6 +1,6 @@
 ---
 title: SAU Travel
-draft: true
+draft: false
 group: internship
 org: PT Siaga Abdi Utama
 category: Travel Reservation Platform
@@ -37,7 +37,3 @@ Full-Stack Developer Intern, working across the booking flow, approval workflow 
 ## Technical highlights
 
 - **One format for many providers.** Every airline, train operator and hotel provider uses its own seat and class codes. I mapped each provider's codes manually into a single internal format, following each provider's requirements, so search and booking behave the same across flights, trains and hotels.
-
-## Outcome
-
-<!-- TODO: impact if available — e.g. number of requests processed, time saved, launched to which users. -->

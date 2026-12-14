@@ -12,23 +12,3 @@ tech: [] # TODO: e.g. Next.js, Go, PostgreSQL
 confidential: true
 order: 0
 ---
-
-## Context
-
-<!-- TODO: what problem Portal BRI solves and who uses it. -->
-
-## My role
-
-<!-- TODO: what you own on this project. -->
-
-## What I built
-
-<!-- TODO: main features. -->
-
-## Technical highlights
-
-<!-- TODO: interesting technical decisions. -->
-
-## Outcome
-
-<!-- TODO: status / impact. Ongoing project. -->

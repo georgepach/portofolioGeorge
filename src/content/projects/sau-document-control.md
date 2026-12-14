@@ -1,6 +1,6 @@
 ---
 title: SAU Document Control
-draft: true
+draft: false
 group: internship
 org: PT Siaga Abdi Utama
 category: Approval Workflow
@@ -35,7 +35,3 @@ Full-Stack Developer Intern on the workflow, access control and editor.
 
 - **Three approval layers, validated per requirement.** Each level (maker, checker, signer) has its own rules, validated against what users actually required.
 - **Native HTML document editor.** Built the editor on native HTML — headings, tables, formatting — instead of relying on an external document tool.
-
-## Outcome
-
-<!-- TODO -->

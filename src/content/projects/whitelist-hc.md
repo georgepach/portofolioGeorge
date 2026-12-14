@@ -1,6 +1,6 @@
 ---
 title: Whitelist HC
-draft: true
+draft: false
 group: internship
 org: PT Siaga Abdi Utama
 category: Chatbot Access Management
@@ -34,7 +34,3 @@ The company runs a **chatbot** that clients reach over chat. Only **whitelisted 
 - **Large data without heavy loads.** The whitelist holds 10,000+ rows; the table is paginated and each Excel import is capped at 10,000 rows, so all data stays available without errors or a slow page.
 
 <!-- TODO: add more detail if any — server-side pagination? chunked upload? batch insert? -->
-
-## Outcome
-
-<!-- TODO -->
