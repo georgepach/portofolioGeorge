@@ -20,6 +20,16 @@ const journeyItems = await Promise.all(
 	})),
 );
 
+// Journey split into the same groups as the CV
+const journeyGroups = [
+	{ title: 'Education', subtitle: 'Degree', kinds: ['Education'] },
+	{ title: 'Work Experience', subtitle: 'Internship and freelance', kinds: ['Work', 'Freelance'] },
+	{ title: 'Other Experience', subtitle: 'Organizations and mentoring', kinds: ['Organization'] },
+	{ title: 'Achievements', subtitle: 'Publications and competitions', kinds: ['Achievement'] },
+]
+	.map((g) => ({ ...g, items: journeyItems.filter((j) => g.kinds.includes(j.kind)) }))
+	.filter((g) => g.items.length > 0);
+
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
 
@@ -85,10 +95,17 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 			<div class="reveal">
 				<div class="frame-label">journey</div>
 				<h2 class="section-title">Experience &amp; <em>achievements</em></h2>
-				<p class="section-lead">Work, freelance, organizations and achievements — newest first. Click “View certificate” to see the proof.</p>
+				<p class="section-lead">Education, work, other experience and achievements — newest first. Click “View certificate” to see the proof.</p>
 			</div>
+			{journeyGroups.map((g) => (
+			<div class="project-group journey-group">
+				<div class="project-group-head reveal">
+					<h3>{g.title}</h3>
+					<span>{g.subtitle}</span>
+					<small>{g.items.length} {g.items.length === 1 ? 'entry' : 'entries'}</small>
+				</div>
 			<ol class="timeline">
-				{journeyItems.map((j) => (
+				{g.items.map((j) => (
 					<li class="t-item reveal" data-kind={j.kind}>
 						<div class="t-card">
 							<div>
@@ -110,6 +127,8 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 					</li>
 				))}
 			</ol>
+			</div>
+			))}
 		</div>
 	</section>
 

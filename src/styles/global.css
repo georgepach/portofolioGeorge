@@ -505,3 +505,6 @@ p { margin: 0; }
 .t-item[data-kind='Freelance']::before { border-color: #1f9d6b; }
 .t-item[data-kind='Organization']::before { border-color: var(--ink-faint); }
 .t-item[data-kind='Work']::before { background: var(--accent); }
+
+/* ============ Journey groups ============ */
+.journey-group .timeline { margin-top: 28px; }
