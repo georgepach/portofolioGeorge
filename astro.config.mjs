@@ -12,8 +12,8 @@ function remarkStripComments() {
 	return walk;
 }
 
-// Hosted on Cloudflare Pages (served from the domain root, so no `base`).
-// TODO: set `site` to the final URL (e.g. 'https://<project>.pages.dev') for canonical / OG links.
+// Hosted on Cloudflare (served from the domain root, so no `base`).
 export default defineConfig({
+	site: 'https://portofoliogeorge.georgebinsar45.workers.dev',
 	markdown: { remarkPlugins: [remarkStripComments] },
 });

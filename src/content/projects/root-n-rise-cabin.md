@@ -4,7 +4,7 @@ draft: false
 group: freelance
 category: Company Profile Website
 summary: A company profile website for a villa in Bali, built directly with the client from requirements to launch.
-year: "TBD" # TODO: period
+year: Jul 2026
 role: Freelance Web Developer
 tech: [Next.js] # TODO: confirm stack & hosting
 links:

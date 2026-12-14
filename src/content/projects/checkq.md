@@ -4,7 +4,7 @@ draft: false
 group: freelance
 category: Inspection System
 summary: A QR-based fire extinguisher (APAR) inspection system I led as Tech Lead and built in Next.js, from database design to deployment.
-year: "TBD" # TODO: period
+year: Jan 2026 – Mar 2026
 role: Tech Lead & Full-Stack Developer
 tech: [Next.js, QR Code, Jira, Notion, Scrum]
 links:
