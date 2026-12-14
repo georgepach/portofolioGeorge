@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/projects';
+
+interface Props {
+	project: Project;
+	widths: number[];
+	sizes: string;
+	loading?: 'eager' | 'lazy';
+}
+
+const { project, widths, sizes, loading = 'lazy' } = Astro.props;
+const { cover, title, org, tech, category } = project.data;
+---
+
+{cover ? (
+	<Image src={cover} alt={`${title} preview`} widths={widths} sizes={sizes} loading={loading} />
+) : (
+	<div class="cover-placeholder" aria-hidden="true">
+		<span class="cp-frame">▢ {project.id}</span>
+		<strong>{title}</strong>
+		<span class="cp-meta">{org ?? category}</span>
+		<span class="cp-tech">{tech.slice(0, 4).join(' · ')}</span>
+	</div>
+)}

@@ -1,0 +1,218 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectCover from '../components/ProjectCover.astro';
+import photo from '../assets/george.png';
+import { profile, stats, about, focus, journey, skills } from '../data/site';
+import { getProjects, projectSections } from '../lib/projects';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const projects = await getProjects();
+const sections = projectSections
+	.map((s) => ({ ...s, items: projects.filter((p) => (s.groups as readonly string[]).includes(p.data.group)) }))
+	.filter((s) => s.items.length > 0);
+
+// Pre-size certificate images for the lightbox
+const journeyItems = await Promise.all(
+	journey.map(async (j) => ({
+		...j,
+		certSrc: j.cert ? (await getImage({ src: j.cert, width: 1400, format: 'webp' })).src : undefined,
+	})),
+);
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+
+<Base>
+	<!-- ========== Hero ========== -->
+	<section class="hero" id="top">
+		<div class="container hero-grid">
+			<div>
+				<span class="hero-eyebrow"><span class="status-dot"></span>{profile.status}</span>
+				<h1>George Binsar<br />M. T. Sitorus<span class="accent">.</span></h1>
+				<p class="hero-role"><strong>{profile.role}</strong><span>based in {profile.location.split(',')[0]}</span></p>
+				<p class="hero-tagline">{profile.tagline}</p>
+				<div class="hero-actions">
+					<a class="btn btn-primary" href="#projects">View Projects <Fragment set:html={arrow} /></a>
+					<a class="btn btn-ghost" href={`${base}${profile.cv}`} target="_blank" rel="noopener" download>
+						Download CV
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+					</a>
+				</div>
+				<dl class="hero-stats">
+					{stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+				</dl>
+			</div>
+
+			<div class="hero-figure">
+				<div class="frame-name"><span>▢ george.png</span><span>Frame 1</span></div>
+				<div class="selection">
+					<span class="handle tl"></span><span class="handle tr"></span>
+					<span class="handle bl"></span><span class="handle br"></span>
+					<div class="photo">
+						<Image src={photo} alt="Portrait of George Binsar M. T. Sitorus" widths={[360, 560, 760]} sizes="(max-width: 900px) 78vw, 380px" loading="eager" fetchpriority="high" />
+					</div>
+					<span class="size-tag">380 × 475</span>
+				</div>
+				<div class="sticky-note"><strong>Map it, ship it</strong>Problem → PRD → code → production.</div>
+				<div class="cursor-tag" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2l16 9-7 2-3 7z"/></svg>
+					<span>George</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ========== About ========== -->
+	<section class="section" id="about">
+		<div class="container about-grid reveal">
+			<div>
+				<div class="frame-label">about</div>
+				<h2 class="section-title">Understand the problem, <em>then ship</em>.</h2>
+			</div>
+			<div class="about-body">
+				{about.map((p) => <p>{p}</p>)}
+				<div class="focus-list">
+					{focus.map((f, i) => <div class="focus-item"><span>0{i + 1}</span>{f}</div>)}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ========== Journey ========== -->
+	<section class="section" id="journey">
+		<div class="container">
+			<div class="reveal">
+				<div class="frame-label">journey</div>
+				<h2 class="section-title">Experience &amp; <em>achievements</em></h2>
+				<p class="section-lead">Work, freelance, organizations and achievements — newest first. Click “View certificate” to see the proof.</p>
+			</div>
+			<ol class="timeline">
+				{journeyItems.map((j) => (
+					<li class="t-item reveal" data-kind={j.kind}>
+						<div class="t-card">
+							<div>
+								<div class="t-kind">{j.kind}</div>
+								<h3 class="t-title">{j.title}</h3>
+								<div class="t-org">{j.org}</div>
+								{j.points && <ul class="t-points">{j.points.map((pt) => <li>{pt}</li>)}</ul>}
+							</div>
+							<div class="t-side">
+								{j.date && <span class="t-date">{j.date}</span>}
+								{j.certSrc && (
+									<button class="link-btn" type="button" data-lightbox={j.certSrc} data-caption={`${j.title} — ${j.org}`}>
+										View certificate
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M10 14L21 3M21 14v7H3V3h7"/></svg>
+									</button>
+								)}
+							</div>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<!-- ========== Skills ========== -->
+	<section class="section" id="skills">
+		<div class="container">
+			<div class="reveal">
+				<div class="frame-label">skills</div>
+				<h2 class="section-title">Tools &amp; <em>technologies</em></h2>
+				<p class="section-lead">From mapping the workflow and writing the PRD to the database, API, UI and deployment.</p>
+			</div>
+			<div class="skills-grid">
+				{skills.map((g) => (
+					<div class="skill-group reveal">
+						<h3>{g.group}<small>{g.items.length} items</small></h3>
+						<div class="chips">{g.items.map((s) => <span class="chip">{s}</span>)}</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- ========== Projects ========== -->
+	<section class="section" id="projects">
+		<div class="container">
+			<div class="reveal">
+				<div class="frame-label">projects</div>
+				<h2 class="section-title">Selected <em>work</em></h2>
+				<p class="section-lead">Internal company products, client work and university projects — each with the role I played and what I built.</p>
+			</div>
+			{sections.map((s) => (
+				<div class="project-group">
+					<div class="project-group-head reveal">
+						<h3>{s.title}</h3>
+						<span>{s.subtitle}</span>
+						<small>{s.items.length} projects</small>
+					</div>
+					<div class="projects-grid">
+						{s.items.map((p, i) => (
+							<a class:list={['project-card', 'reveal', { featured: i === 0 && s.id === 'internship' }]} href={`${base}projects/${p.id}/`}>
+								<div class="project-thumb">
+									<ProjectCover
+										project={p}
+										widths={i === 0 && s.id === 'internship' ? [640, 960, 1280] : [480, 720, 960]}
+										sizes={i === 0 && s.id === 'internship' ? '(max-width: 900px) 100vw, 620px' : '(max-width: 720px) 100vw, 540px'}
+									/>
+								</div>
+								<div class="project-body">
+									<div class="project-top">
+										<span class="chip chip-accent">{p.data.category}</span>
+										<span class="project-year">{p.data.draft && <span class="chip chip-draft">Draft</span>} {p.data.year}</span>
+									</div>
+									<h3>{p.data.title}</h3>
+									<p>{p.data.summary}</p>
+									<div class="project-tech">{p.data.tech.map((t) => <span class="chip">{t}</span>)}</div>
+									<span class="project-more">View details <Fragment set:html={arrow} /></span>
+								</div>
+							</a>
+						))}
+					</div>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- ========== Contact ========== -->
+	<section class="section" id="contact">
+		<div class="container">
+			<div class="reveal">
+				<div class="frame-label">contact</div>
+				<h2 class="section-title">Get in <em>touch</em></h2>
+				<p class="section-lead">Open to internships, full-time roles and freelance projects. The fastest way to reach me is email.</p>
+			</div>
+			<div class="contact-card reveal">
+				<dl class="contact-list">
+					<div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
+					<div><dt>Phone</dt><dd><a href={profile.phoneHref}>{profile.phone}</a></dd></div>
+					<div><dt>Location</dt><dd>{profile.location}</dd></div>
+					<div>
+						<dt>Elsewhere</dt>
+						<dd class="contact-socials">{profile.socials.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label} ↗</a>)}</dd>
+					</div>
+				</dl>
+				<div class="contact-cta">
+					<a class="btn btn-primary" href={`mailto:${profile.email}`}>Contact me <Fragment set:html={arrow} /></a>
+					<button class="btn btn-ghost" type="button" id="copy-email" data-email={profile.email}>Copy email</button>
+					<p class="copy-toast" id="copy-toast" aria-live="polite"></p>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<script>
+	const btn = document.getElementById('copy-email');
+	const toast = document.getElementById('copy-toast');
+	btn?.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(btn.dataset.email ?? '');
+			if (toast) toast.textContent = '✓ Email copied to clipboard';
+		} catch {
+			if (toast) toast.textContent = btn.dataset.email ?? '';
+		}
+		setTimeout(() => toast && (toast.textContent = ''), 2500);
+	});
+</script>
